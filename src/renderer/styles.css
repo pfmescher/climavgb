@@ -1,0 +1,122 @@
+:root {
+  color-scheme: dark;
+  --bg: #1e1e1e;
+  --surface: #2a2a2a;
+  --text: #eee;
+  --muted: #999;
+  --accent: #3b82f6;
+  --error: #f87171;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-template {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.header-bar h1 {
+  margin: 0 0 4px;
+  font-size: 1.25rem;
+}
+
+.status-text {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.status-text--error {
+  color: var(--error);
+}
+
+.refresh-button {
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 14px;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+.refresh-button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.current-conditions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.current-conditions-grid--empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.metric-card {
+  background: var(--surface);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.metric-card__label {
+  font-size: 0.7rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.metric-card__value {
+  font-size: 1.05rem;
+}
+
+.metric-card__extra {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.history-section h2 {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.8rem;
+}
+
+.history-table th,
+.history-table td {
+  text-align: left;
+  padding: 6px 8px;
+  border-bottom: 1px solid #3a3a3a;
+}
+
+.history-table__empty {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
