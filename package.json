@@ -1,0 +1,12 @@
+{
+  "name": "climavgb",
+  "version": "1.0.0",
+  "description": "Simple Electron app that minimizes to the system tray",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^32.0.0"
+  }
+}
