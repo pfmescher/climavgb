@@ -1,12 +1,26 @@
 {
   "name": "climavgb",
   "version": "1.0.0",
-  "description": "Simple Electron app that minimizes to the system tray",
-  "main": "main.js",
+  "description": "Electron app showing live weather readings scraped from the VGB Davis weather station, with local CSV history",
+  "main": "dist/main/main.js",
   "scripts": {
-    "start": "electron ."
+    "build:main": "tsc -p tsconfig.main.json",
+    "build:renderer": "vite build",
+    "build": "npm run build:main && npm run build:renderer",
+    "start": "npm run build && electron ."
+  },
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
   },
   "devDependencies": {
-    "electron": "^32.0.0"
+    "@types/node": "^22.9.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "electron": "^32.0.0",
+    "typescript": "^5.6.3",
+    "vite": "^5.4.10"
   }
 }
