@@ -12,7 +12,9 @@ const DEFAULT_POLL_INTERVAL_MS = 15 * 60 * 1000;
 let mainWindow: BrowserWindow | undefined;
 let tray: Tray | undefined;
 
-const historyRepository = new CsvHistoryRepository(path.join(app.getAppPath(), 'data', 'history.csv'));
+// getAppPath() resolves inside app.asar in a packaged build, which is
+// read-only — history data must live in the writable per-user data dir.
+const historyRepository = new CsvHistoryRepository(path.join(app.getPath('userData'), 'data', 'history.csv'));
 const weatherSource = new DavisHtmlWeatherSource(STATION_URL);
 const updateNotifier = new ElectronUpdateNotifier(() => mainWindow);
 const pollUseCase = new PollWeatherUseCase(weatherSource, historyRepository, updateNotifier);

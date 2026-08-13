@@ -3,15 +3,15 @@
 ```
 climavgb/
 ├── assets/
-│   └── icon.png                    # window + tray icon
-├── data/
-│   └── history.csv                 # generated at runtime, gitignored
+│   ├── icon.png                    # window + tray icon, also packaging source icon
+│   └── icon.ico                    # Windows packaging icon
 ├── docs/                           # this folder
 ├── dist/                           # build output, gitignored
 │   ├── main/                       # tsc output for src/main
 │   ├── preload/                    # tsc output for src/preload
 │   ├── shared/                     # tsc output for src/shared (main-side)
 │   └── renderer/                   # vite output for src/renderer
+├── release/                        # electron-builder packaged output, gitignored
 ├── src/
 │   ├── shared/                     # types shared by main and renderer
 │   │   ├── weather-reading.ts      # WeatherReading, WindReading

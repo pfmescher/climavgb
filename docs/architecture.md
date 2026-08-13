@@ -19,7 +19,7 @@ climavgb is an Electron app with two processes:
     ┌───────────┘     │      └────────────┐
     ▼                 ▼                   ▼
 DavisHtmlWeatherSource  CsvHistoryRepository  ElectronUpdateNotifier   ← adapters
-(scrapes the station)   (data/history.csv)    (IPC push to renderer)
+(scrapes the station)   (userData/history.csv) (IPC push to renderer)
 ```
 
 `PollWeatherUseCase.execute()` is the one application service: fetch → persist → notify.
@@ -64,5 +64,5 @@ the displayed state lives.
 | HTML parsing | cheerio | Robust traversal of deeply nested/broken table markup; regex alone would be too brittle. |
 | CSV writing | Hand-rolled, no dependency | Column set is small and fully controlled by us; a library like csv-stringify isn't warranted. |
 | Scheduling | Plain `setInterval` | 15-minute polling has no need for cron-style scheduling; `CLIMAVGB_POLL_INTERVAL_MS` env override covers test needs. |
-| CSV location | `data/history.csv`, gitignored | Generated runtime data, not source; regenerates on first run. |
+| CSV location | Electron `userData` dir, not the project tree | Must be writable in a packaged (asar) build; `getAppPath()` resolves read-only inside `app.asar`. |
 | IPC security | `contextIsolation: true`, `nodeIntegration: false`, preload bridge | Real fix over the original app, which set neither. |

@@ -20,7 +20,8 @@ CLIMAVGB_POLL_INTERVAL_MS=10000 npm start
 ```
 
 Watch the console for `[climavgb] next poll scheduled for ...` log lines, and confirm
-`data/history.csv` grows roughly on that cadence.
+`history.csv` (in the app's `userData` directory — see `docs/data-format.md`) grows
+roughly on that cadence.
 
 ## Testing the scraper offline
 

@@ -1,7 +1,11 @@
 # Historic Data Format
 
-Each successful poll appends one row to `data/history.csv` (created on first write,
-gitignored — it's runtime data, not source). Header row is written once.
+Each successful poll appends one row to `history.csv` in Electron's per-user `userData`
+directory (`app.getPath('userData')/data/history.csv` — e.g.
+`~/.config/climavgb/data/history.csv` on Linux, `%APPDATA%/climavgb/data/history.csv` on
+Windows), created on first write. This applies in both dev and packaged runs; it's never
+inside the project directory, so nothing here is gitignored source-side data — the path
+just isn't part of the repo at all. Header row is written once.
 
 | Column | Type | Unit | Example | Notes |
 |---|---|---|---|---|
